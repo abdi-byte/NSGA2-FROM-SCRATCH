@@ -24,4 +24,4 @@ Use this guide to revisit the existing implementation before extending it. Work 
 
 ## Before extending the project
 
-Confirm that you can describe every function in the core engine, explain why NSGA-II is elitist and distinguish correctness tests from empirical performance benchmarking. The next research step is a fair comparison against an established optimiser, not a claim of a new algorithm.
+Confirm that you can describe every function in the core engine, explain why NSGA-II is elitist and distinguish correctness tests from empirical performance benchmarking. Review the [pymoo comparison](validation.md) and explain why equal evaluation budgets matter.

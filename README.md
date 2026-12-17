@@ -18,7 +18,7 @@ The objectives are to minimise f₁(x) = x² and f₂(x) = (x − 2)² for x ∈
 
 ![Toy problem Pareto front showing the trade-off between two quadratic objectives](results/toy_pareto_front.png)
 
-The red points represent the non-dominated solutions returned by the original experiment. The curve illustrates why a multi-objective optimiser returns a set of trade-offs instead of one universal optimum.
+The red points represent the non-dominated solutions returned by the seed-7 experiment. The curve illustrates why a multi-objective optimiser returns a set of trade-offs instead of one universal optimum.
 
 ### 02 — ZDT1 benchmark
 
@@ -36,7 +36,16 @@ The red points visually approach the analytical reference curve, f₂ = 1 − �
 | Generations | 100 | 200 |
 | Random seed | 7 | 7 |
 
-These are the settings in the original experiment scripts. The figures are preserved outputs from the initial implementation; regenerate them with the commands below for the current code.
+### 03 — Comparison with pymoo
+
+Across 30 seeds on ZDT1, both implementations used 20,100 evaluations per run. The table shows medians.
+
+| Implementation | IGD ↓ | Hypervolume ↑ | Wall time ↓ |
+| --- | ---: | ---: | ---: |
+| From scratch | 0.005421 | 0.867682 | 14.59 s |
+| pymoo 0.6.2 | 0.005271 | 0.868143 | 1.51 s |
+
+pymoo ran faster and had slightly better median scores. The quality distributions overlap. See the [protocol and quartiles](docs/validation.md) and [all 60 runs](results/data/zdt1.csv). Timing depends on hardware and system load.
 
 ## How it works
 
@@ -57,6 +66,8 @@ The optimiser uses a single seeded NumPy random generator for each run. Objectiv
 
 ## Quick start
 
+Use Python 3.11 or 3.12. For the pinned comparison environment use Python 3.12.
+
 **macOS / Linux**
 
 ```bash
@@ -66,8 +77,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest
-python experiments/toy_experiment.py
-python experiments/zdt1_experiment.py
+python -m experiments.toy_experiment
+python -m experiments.zdt1_experiment
 ```
 
 **Windows PowerShell**
@@ -79,11 +90,11 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest
-python experiments/toy_experiment.py
-python experiments/zdt1_experiment.py
+python -m experiments.toy_experiment
+python -m experiments.zdt1_experiment
 ```
 
-The experiment scripts write PNG figures to `results/`. GitHub Actions runs the test suite on Python 3.11 and 3.12.
+The experiment scripts write PNG figures and CSV objective values to `results/`. GitHub Actions runs the test suite on Python 3.11 and 3.12.
 
 ### Use the optimiser
 
@@ -134,8 +145,8 @@ The project is an educational baseline for continuous, unconstrained minimisatio
 - [x] Implement the core NSGA-II algorithm.
 - [x] Visualise the toy problem and ZDT1.
 - [x] Add automated unit and regression tests.
-- [ ] Compare against pymoo using matched evaluation budgets.
-- [ ] Evaluate hypervolume, IGD, runtime and variation across multiple seeds.
+- [x] Compare against pymoo using matched evaluation budgets.
+- [x] Evaluate hypervolume, IGD, runtime and variation across multiple seeds.
 - [ ] Expand benchmark coverage to more diverse Pareto fronts.
 
 ## References
@@ -143,3 +154,8 @@ The project is an educational baseline for continuous, unconstrained minimisatio
 Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T. (2002). *A fast and elitist multiobjective genetic algorithm: NSGA-II*. IEEE Transactions on Evolutionary Computation, 6(2), 182–197. [DOI: 10.1109/4235.996017](https://doi.org/10.1109/4235.996017).
 
 Zitzler, E., Deb, K. and Thiele, L. (2000). *Comparison of multiobjective evolutionary algorithms: empirical results*. Evolutionary Computation, 8(2), 173–195. [DOI: 10.1162/106365600568202](https://doi.org/10.1162/106365600568202).
+
+
+## Licence
+
+[MIT](LICENSE)

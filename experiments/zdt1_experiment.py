@@ -1,12 +1,10 @@
 """Run and plot NSGA-II on the ZDT1 benchmark."""
 
 from pathlib import Path
-import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from nsga2.algorithm import nsga2
 from problems.zdt1 import zdt1_objectives
@@ -40,6 +38,7 @@ def main() -> None:
     plt.title("NSGA-II on ZDT1")
     plt.legend()
     plt.tight_layout()
+    np.savetxt(output_path.with_suffix(".csv"), front, delimiter=",", header="f1,f2", comments="")
     plt.savefig(output_path, dpi=160)
     plt.close()
     print(f"Generations: {GENERATIONS}")
