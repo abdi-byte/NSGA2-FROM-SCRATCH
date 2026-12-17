@@ -6,7 +6,7 @@ A modular Python implementation of the **Non-dominated Sorting Genetic Algorithm
 
 The optimisation algorithm is implemented directly using NumPy, rather than delegated to a specialised optimisation library. The repository includes mathematical benchmark problems, visualisations, deterministic random seeds and automated correctness tests.
 
-[![Tests](https://github.com/abdi-byte/NGSA2-FROM-SCRATCH/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/abdi-byte/NGSA2-FROM-SCRATCH/actions/workflows/tests.yml)
+[![Tests](https://github.com/abdi-byte/NSGA2-FROM-SCRATCH/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/abdi-byte/NSGA2-FROM-SCRATCH/actions/workflows/tests.yml)
 
 [Results](#experimental-results) · [Algorithm](#how-it-works) · [Quick start](#quick-start) · [Source code](#repository-structure) · [Study guide](docs/study-guide.md)
 
@@ -71,8 +71,8 @@ Use Python 3.11 or 3.12. For the pinned comparison environment use Python 3.12.
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/abdi-byte/NGSA2-FROM-SCRATCH.git
-cd NGSA2-FROM-SCRATCH
+git clone https://github.com/abdi-byte/NSGA2-FROM-SCRATCH.git
+cd NSGA2-FROM-SCRATCH
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -84,8 +84,8 @@ python -m experiments.zdt1_experiment
 **Windows PowerShell**
 
 ```powershell
-git clone https://github.com/abdi-byte/NGSA2-FROM-SCRATCH.git
-cd NGSA2-FROM-SCRATCH
+git clone https://github.com/abdi-byte/NSGA2-FROM-SCRATCH.git
+cd NSGA2-FROM-SCRATCH
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
